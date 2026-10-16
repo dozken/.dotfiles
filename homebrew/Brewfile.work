@@ -1,5 +1,5 @@
-# WORK profile (machine REDACTED). Installed on top of base Brewfile.
-# REDACTED: java/maven backend, gitlab, mobile, cloud.
+# WORK profile. Installed on top of base Brewfile.
+# java/maven backend, gitlab, mobile, cloud.
 
 tap "sdkman/tap"
 tap "minio/stable"
