@@ -13,6 +13,7 @@ Each top-level directory is a **stow package** whose contents mirror `$HOME`.
 | `zsh`        | `~/.zshrc`, `~/.config/starship.toml`   |
 | `tmux`       | `~/.config/tmux/`                       |
 | `wezterm`    | `~/.config/wezterm/`                    |
+| `rex`        | `~/.config/rex/`                        |
 | `karabiner`  | `~/.config/karabiner/`                  |
 | `ideavimrc`  | `~/.ideavimrc`                          |
 | `claude`     | `~/.claude/` (settings, keybindings)    |
