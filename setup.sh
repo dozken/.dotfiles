@@ -56,11 +56,14 @@ stow --restow "${PACKAGES[@]}"
 # 4b. Rex app settings ---------------------------------------------------
 # Keybindings live in rex/.config/rex/init.lua; the startup command is an
 # app preference, not part of init.lua. New terminals open Claude Code in
-# auto mode, with bypass mode available through Shift+Tab. A running Rex
-# app keeps its loaded value: set it in Settings → Shell, or relaunch Rex.
+# auto mode, with bypass mode available through Shift+Tab. Rex starts the
+# command with a bare system PATH and no shell config, so wrap it in an
+# interactive login zsh to get Homebrew and mise (node) on PATH, as in a
+# normal terminal. A running Rex app keeps its loaded value: set it in
+# Settings → Shell, or relaunch Rex.
 info "Setting Rex startup command..."
 defaults write com.superlogical.rex Workspace.terminalStartupCommand \
-  "$(brew --prefix)/bin/claude --permission-mode auto --allow-dangerously-skip-permissions"
+  "/bin/zsh -lic 'exec claude --permission-mode auto --allow-dangerously-skip-permissions'"
 
 # 5. macOS defaults (opt-in) --------------------------------------------
 read -rp "Apply macOS system defaults? (y/N) " reply
