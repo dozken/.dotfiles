@@ -25,6 +25,10 @@ join() { local out="" p; for p in "$@"; do [ -z "$p" ] && continue; out="${out:+
 
 left=(); right=()
 
+USER_ICON=$'\xf3\xb0\x80\x84'
+acct=$(jq -r '.oauthAccount.emailAddress // empty' "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json" 2>/dev/null)
+[ -n "$acct" ] && left+=("$USER_ICON ${acct%%@*}")
+
 [ -n "$ctx" ] && left+=("$BRAIN $(pct "$ctx")%")
 
 if [ -n "$h5" ]; then
@@ -36,7 +40,7 @@ if [ -n "$h5" ]; then
   left+=("$s")
 fi
 
-if [ -n "$d7" ] && [ "$(pct "$d7")" -ge 95 ]; then
+if [ -n "$d7" ]; then
   s="$CAL wk $(pct "$d7")%"
   if [ -n "$d7r" ]; then
     m=$(( (d7r - now) / 60 )); [ "$m" -lt 0 ] && m=0
@@ -58,6 +62,21 @@ fi
 model="${model%% (*}"
 [ -n "$model" ] && right+=("${model}${effort:+ · $effort}")
 [ -f ~/.claude/cache/last-sent-"$sid" ] && right+=("$HIST $(cat ~/.claude/cache/last-sent-"$sid")")
+
+if [ -n "$REX_BLOCK" ] && [ -n "$h5$d7" ]; then
+  rt="${acct%%@*}"
+  [ -n "$h5" ] && rt="$rt · 5h $(pct "$h5")%"
+  [ -n "$d7" ] && rt="$rt · wk $(pct "$d7")%"
+  rm=""
+  [ -n "$h5r" ] && rm="5h resets $(date -r "$h5r" +%H:%M)"
+  [ -n "$d7r" ] && rm="${rm:+$rm · }wk resets $(date -r "$d7r" '+%a %H:%M')"
+  rstate=idle
+  { [ -n "$h5" ] && [ "$(pct "$h5")" -ge 90 ]; } && rstate=blocked
+  { [ -n "$d7" ] && [ "$(pct "$d7")" -ge 95 ]; } && rstate=blocked
+  b64() { printf '%s' "$1" | base64 | tr -d '\n'; }
+  ptty=$(ps -o tty= -p "$PPID" 2>/dev/null | tr -d ' ')
+  case "$ptty" in ttys*) printf '\e]7501;id=usage:state=%s:app=cswap:title=%s:msg=%s\e\\' "$rstate" "$(b64 "$rt")" "$(b64 "$rm")" > "/dev/$ptty" 2>/dev/null ;; esac
+fi
 
 L=$(join "${left[@]}"); Rt=$(join "${right[@]}")
 
