@@ -56,26 +56,12 @@ config.keys = {
 		action = wezterm.action.ToggleFullScreen,
 	},
 	{
-		key = "0",
-		mods = "CMD",
-		action = act.Multiple({
-			act.SendKey({ key = "a", mods = "CTRL" }),
-			act.SendKey({ key = "0" }),
-		}),
-		when = {
-			app = "tmux",
-		},
-	},
-	{
 		key = "[",
 		mods = "CMD",
 		action = act.Multiple({
 			act.SendKey({ key = "a", mods = "CTRL" }),
 			act.SendKey({ key = "[" }),
 		}),
-		when = {
-			app = "tmux",
-		},
 	},
 	{
 		key = "]",
@@ -84,9 +70,6 @@ config.keys = {
 			act.SendKey({ key = "a", mods = "CTRL" }),
 			act.SendKey({ key = "]" }),
 		}),
-		when = {
-			app = "tmux",
-		},
 	},
 }
 -- Cmd+N sends the same bytes as Alt+N (ESC N); tmux binds M-N to window N
