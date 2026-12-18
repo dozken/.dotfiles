@@ -1,39 +1,26 @@
 # WORK profile. Installed on top of base Brewfile.
-# java/maven backend, gitlab, mobile, cloud.
+# Java/maven/gradle come from mise (~/.config/mise, not in this repo).
 
-tap "sdkman/tap"
-tap "minio/stable"
-
-# ── JVM / build ──────────────────────────────────────────────────────
-brew "sdkman/tap/sdkman-cli"       # java SDK manager (sourced by .zshrc)
-# maven, gradle → managed by mise (see profile .tool-versions). gradle also via ./gradlew wrapper.
-
-# ── GitLab / CI ──────────────────────────────────────────────────────
+# ── CLI ──────────────────────────────────────────────────────────────
+brew "ffmpeg"
 brew "glab"
-brew "gitlab-runner"
-brew "act"                         # run GitHub Actions locally
-
-# ── Cloud / infra ────────────────────────────────────────────────────
-brew "azure-cli"
-brew "flyctl"
-brew "minio/stable/mc"             # minio/S3 client
-brew "mkcert"                      # local TLS certs
-brew "nss"
-
-# ── Databases ────────────────────────────────────────────────────────
-brew "libpq"                       # psql client lib
-# postgresql@14 removed (deprecated); use mise/orbstack container for a local server
-
-# ── Mobile ───────────────────────────────────────────────────────────
-brew "fastlane"
-brew "cocoapods"
-brew "scrcpy"
+brew "glow"
+brew "jj"
+brew "ollama"
+brew "qpdf"
+brew "sevenzip"
+brew "tectonic"                    # LaTeX
+brew "terminal-notifier"
+brew "uv"
 
 # ── Casks ────────────────────────────────────────────────────────────
-cask "caffeine"
-cask "figma"
-cask "intellij-idea"
-cask "insomnia"
-cask "android-commandlinetools"
-cask "android-platform-tools"
-cask "gcloud-cli"
+cask "claude"
+cask "claude-code"
+cask "crystalfetch"
+cask "font-ibm-plex-sans"
+cask "libreoffice"
+cask "microsoft-outlook"
+cask "microsoft-teams"
+cask "slack"
+cask "utm"
+cask "zed"

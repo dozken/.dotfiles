@@ -16,15 +16,19 @@ brew "zsh-syntax-highlighting"
 brew "zsh-fast-syntax-highlighting"
 
 # ── CLI utilities ────────────────────────────────────────────────────
+brew "aria2"                       # http/torrent downloader
 brew "bat"
 brew "coreutils"                   # gtimeout, used by .zshrc
+brew "dust"
 brew "fd"
-brew "glow"
-brew "jq"
+brew "hyperfine"
+brew "jq"                          # needed by the Claude status line
 brew "lsd"
 brew "neovim"
+brew "pandoc"
+brew "poppler"                     # pdftotext etc.
 brew "ripgrep"
-brew "tmux"
+brew "tmux"                        # fallback multiplexer (with WezTerm)
 
 # ── Git / forges ─────────────────────────────────────────────────────
 brew "git"
@@ -33,15 +37,23 @@ brew "gh"
 brew "lazygit"
 brew "worktrunk"
 
-# ── Runtimes (per-machine version managers, see profile files) ───────
-brew "mise"                        # runtimes (node, java, go, python, rust…)
+# ── Runtimes ─────────────────────────────────────────────────────────
+brew "mise"                        # node, java, go, python, bun, maven, gradle
+brew "rustup"                      # rust toolchains (mise's rust links to it)
+
+# ── AI agents ────────────────────────────────────────────────────────
+tap "anomalyco/tap"
+brew "anomalyco/tap/opencode-v2"
 
 # ── Casks (common GUI apps) ──────────────────────────────────────────
 cask "amethyst"
 cask "brave-browser"
+cask "codex"
 cask "google-chrome"
 cask "karabiner-elements"
 cask "obsidian"
 cask "orbstack"                    # provides docker — no Docker Desktop needed
 cask "rex-app"                     # main terminal + multiplexer
+cask "tailscale-app"
+cask "vlc"
 cask "wezterm"                     # fallback terminal (with tmux)

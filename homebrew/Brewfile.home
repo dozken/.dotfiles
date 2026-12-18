@@ -1,24 +1,45 @@
 # HOME profile. Installed on top of base Brewfile.
-# Personal machine — media, extra runtimes, misc.
+# Personal machine — media, backups, mobile, misc dev tools.
 
-tap "oven-sh/bun"
+tap "gromgit/fuse"
 
-# ── Extra runtimes / package managers ────────────────────────────────
-# go, python, rust, node → managed by mise. yarn dropped (bun-only).
-brew "rustup"                      # toolchain manager (mise's rust symlinks to it)
-brew "oven-sh/bun/bun"
+# ── Dev tools ────────────────────────────────────────────────────────
+brew "actionlint"
+brew "cargo-nextest"
+brew "cmake"
+brew "flyctl"
+brew "libpq"                       # psql client
+brew "openjdk@21"
+brew "osv-scanner"
+brew "sccache"
+brew "tree"
+brew "tree-sitter-cli"
 
-# ── CLI extras ───────────────────────────────────────────────────────
-brew "aria2"                       # CLI torrent/http downloader (replaced qbittorrent)
-brew "dust"
-brew "hyperfine"
-brew "pandoc"
+# ── Secrets / repo hygiene ───────────────────────────────────────────
+brew "age"
+brew "git-filter-repo"
+brew "gitleaks"
+brew "sops"
 
-# ── AI / media ───────────────────────────────────────────────────────
-brew "ollama"
+# ── Backups / media / files ──────────────────────────────────────────
+brew "immich-go"
+brew "rclone"
+brew "restic"
+brew "tesseract"                   # OCR
+brew "unar"
+brew "weasyprint"                  # HTML → PDF
+
+# ── NTFS drive (see ntfs-drive skill) ────────────────────────────────
+brew "gromgit/fuse/ntfs-3g-mac"
+cask "macfuse"
+
+# ── Mobile ───────────────────────────────────────────────────────────
+brew "libimobiledevice"
+brew "scrcpy"
+cask "android-commandlinetools"    # ANDROID_HOME in .zshrc
+cask "android-platform-tools"
 
 # ── Casks ────────────────────────────────────────────────────────────
-cask "antigravity"
+cask "plex-media-server"
 cask "steam"
-cask "tailscale-app"
-cask "vlc"
+cask "transmission"
