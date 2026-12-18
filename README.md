@@ -94,6 +94,9 @@ secret or employer-specific may be committed.
 
 - Secrets live only in untracked `~/.env.secrets` (per machine, never synced).
 - The machine profile lives in untracked `~/.config/dotfiles/profile`.
+- Files a machine keeps for itself (e.g. the work Mac's `~/.claude/settings.json`)
+  are listed in untracked `~/.config/dotfiles/stow-ignore`, one regex per line;
+  `setup.sh` neither moves nor links them.
 - `scripts/git-hooks/pre-commit` (enabled by `setup.sh` via `core.hooksPath`)
   blocks staged secrets, key/env files, and anything matching your private
   denylist at `~/.config/dotfiles/denylist` (one regex per line: employer

@@ -49,6 +49,18 @@ mkdir -p "$HOME/.config/tmux" "$HOME/.config/wezterm" "$HOME/.config/rex" \
 # 3b. Enable repo git hooks (secret / work-name leak guard) -------------
 git config core.hooksPath scripts/git-hooks
 
+# Per-machine stow exclusions: untracked ~/.config/dotfiles/stow-ignore, one
+# regex per line matched against the end of a path (e.g. settings\.json to
+# keep a machine-specific ~/.claude/settings.json). Applied to both steps below.
+STOW_IGNORE=()
+IGNORE_RE='^$'
+if [[ -r "$HOME/.config/dotfiles/stow-ignore" ]]; then
+  while IFS= read -r re; do
+    [[ -z "$re" || "$re" == \#* ]] && continue
+    STOW_IGNORE+=("--ignore=$re"); IGNORE_RE="$IGNORE_RE|($re)\$"
+  done < "$HOME/.config/dotfiles/stow-ignore"
+fi
+
 # 3c. Stow refuses to replace real files and then links nothing at all. Move
 #     them aside first (apps like Karabiner swap symlinks for real files).
 stamp="$(date +%Y%m%d%H%M%S)"
@@ -61,11 +73,11 @@ while IFS= read -r file; do
     mv "$target" "$target.pre-stow.$stamp"
     info "Differs from repo, moved aside: $target.pre-stow.$stamp"
   fi
-done < <(git ls-files -- "${PACKAGES[@]}")
+done < <(git ls-files -- "${PACKAGES[@]}" | grep -vE "$IGNORE_RE")
 
 # 4. Stow everything (--restow re-links cleanly on every run) ------------
 info "Stowing: ${PACKAGES[*]}"
-stow --restow "${PACKAGES[@]}"
+stow --restow ${STOW_IGNORE[@]+"${STOW_IGNORE[@]}"} "${PACKAGES[@]}"
 
 # 4b. Rex app settings ---------------------------------------------------
 # Keybindings live in rex/.config/rex/init.lua; the startup command is an

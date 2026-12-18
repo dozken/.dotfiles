@@ -71,6 +71,8 @@ if [[ ! -f "$ZSH_SYNTAX_HIGHLIGHTING_SCRIPT" ]]; then
 fi
 ZSH_AUTOSUGGESTIONS_SCRIPT=$BREW_PREFIX/opt/zsh-autosuggestions/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
+# Claude Code's shells run one command each: skip the interactive extras.
+if [[ -z $CLAUDECODE ]]; then
 # ── fzf-tab (must be after compinit, before other plugins) ──────────
 if _source_compiled_if_present "$FZF_TAB_SCRIPT"; then
   zstyle ':fzf-tab:*' fzf-flags --height=~50%
@@ -100,6 +102,7 @@ _source_cached_init zoxide "$HOME/.cache/zoxide-init.zsh" init zsh
 
 # ── Shell history (atuin) — fuzzy Ctrl-R, synced across sessions ─────
 _source_cached_init atuin "$HOME/.cache/atuin-init.zsh" init zsh
+fi
 
 # ── PATH (high priority → low priority) ──────────────────────────────
 export GOPATH=$HOME/go
@@ -211,5 +214,7 @@ if [[ -n $TMUX ]]; then
 fi
 
 # ── Plugins (last: syntax highlighting wraps every widget defined above) ──
-_source_compiled_if_present "$ZSH_AUTOSUGGESTIONS_SCRIPT"
-_source_compiled_if_present "$ZSH_SYNTAX_HIGHLIGHTING_SCRIPT"
+if [[ -z $CLAUDECODE ]]; then
+  _source_compiled_if_present "$ZSH_AUTOSUGGESTIONS_SCRIPT"
+  _source_compiled_if_present "$ZSH_SYNTAX_HIGHLIGHTING_SCRIPT"
+fi
