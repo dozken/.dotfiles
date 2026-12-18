@@ -49,11 +49,14 @@ function _source_cached_init() {
 
 # ── Completion (cached, rebuild once per day) ────────────────────────
 autoload -Uz compinit
-if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
+_zcompdump_stale=(~/.zcompdump(N.mh+24))
+if [[ ! -s ~/.zcompdump ]] || (( $#_zcompdump_stale )); then
   compinit -d ~/.zcompdump
+  touch ~/.zcompdump   # compinit keeps the old mtime when nothing changed
 else
   compinit -C -d ~/.zcompdump
 fi
+unset _zcompdump_stale
 _zcompile_if_needed ~/.zcompdump
 
 # Reuse Homebrew shellenv from ~/.zprofile instead of spawning brew on every shell.
@@ -76,10 +79,6 @@ if _source_compiled_if_present "$FZF_TAB_SCRIPT"; then
   zstyle ':fzf-tab:complete:*:*' fzf-preview 'bat --color=always --line-range=:50 $realpath 2>/dev/null || lsd --color=always $realpath'
   zstyle ':completion:*:descriptions' format '[%d]'
 fi
-
-# ── Plugins ──────────────────────────────────────────────────────────
-_source_compiled_if_present "$ZSH_SYNTAX_HIGHLIGHTING_SCRIPT"
-_source_compiled_if_present "$ZSH_AUTOSUGGESTIONS_SCRIPT"
 
 # ── Prompt (Starship) ───────────────────────────────────────────────
 export STARSHIP_CONFIG=$HOME/.config/starship.toml
@@ -124,7 +123,8 @@ path=(
     $ANDROID_HOME/cmdline-tools/latest/bin
     $ANDROID_HOME/platform-tools
 )
-typeset -U path  # deduplicate
+path=(${^path}(N-/))  # drop entries missing on this machine
+typeset -U path       # deduplicate
 
 # ── Aliases ──────────────────────────────────────────────────────────
 alias v="nvim"
@@ -144,7 +144,8 @@ else
 fi
 
 # ── Keybindings ──────────────────────────────────────────────────────
-if [[ -o interactive ]]; then
+# Rex binds ctrl+f to its own sessionizer; this is the fallback for other terminals.
+if [[ -o interactive && -z $REX_BLOCK ]]; then
     function run_tmux_sessionizer() {
         BUFFER='tmux new $HOME/.config/tmux/scripts/tmux-sessionizer'
         zle accept-line
@@ -177,13 +178,12 @@ export SDKMAN_DIR
 
 # ── Secrets ──────────────────────────────────────────────────────────
 ENV_SECRETS_FILE=$HOME/.env.secrets
-[[ -r $ENV_SECRETS_FILE && -s $ENV_SECRETS_FILE ]] && _source_compiled_if_present "$ENV_SECRETS_FILE"
+# Plain source: a compiled .zwc copy would be world-readable.
+[[ -r $ENV_SECRETS_FILE && -s $ENV_SECRETS_FILE ]] && source "$ENV_SECRETS_FILE"
 
 # ── AsyncAPI autocomplete ────────────────────────────────────────────
 ASYNCAPI_AC_ZSH_SETUP_PATH=$HOME/Library/Caches/@asyncapi/cli/autocomplete/zsh_setup
 _source_compiled_if_present "$ASYNCAPI_AC_ZSH_SETUP_PATH"
-
-export DYLD_LIBRARY_PATH=$HOME/lib
 
 # ── tmux window name = repo / worktree branch ────────────────────────
 # Cache a per-window tmux option (@win_name) read by automatic-rename-format
@@ -210,6 +210,6 @@ if [[ -n $TMUX ]]; then
     add-zsh-hook precmd _tmux_win_name
 fi
 
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
+# ── Plugins (last: syntax highlighting wraps every widget defined above) ──
+_source_compiled_if_present "$ZSH_AUTOSUGGESTIONS_SCRIPT"
+_source_compiled_if_present "$ZSH_SYNTAX_HIGHLIGHTING_SCRIPT"

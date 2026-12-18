@@ -1,11 +1,11 @@
 "" Base Settings
 "" ========================================================
 set scrolloff=10
-set linenumber
 set relativenumber number
 set showmode
 set showcmd
 
+set ignorecase
 set smartcase
 set incsearch
 set hlsearch
@@ -40,12 +40,12 @@ Plug 'tpope/vim-commentary'
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
 " Vim remappings
 inoremap jk <Esc>
-map <C-d> <C-d>zz
-map <C-u> <C-u>zz
-map Q gq
+nnoremap <C-d> <C-d>zz
+nnoremap <C-u> <C-u>zz
+nnoremap Q gq
 
-noremap K m '<-2<CR>gv=gv
-vnoremap J m '>+1<CR>gv=gv
+vnoremap K :m '<-2<CR>gv=gv
+vnoremap J :m '>+1<CR>gv=gv
 
 " Clipboard operations
 vmap <leader>y "+y

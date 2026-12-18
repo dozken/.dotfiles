@@ -1,3 +1,6 @@
+# mise shims are slow on cold start
+command_timeout = 2000
+
 # ── Starship: robbyrussell-inspired with extras ─────────────────────
 # Matches your old prompt style: green arrow, cyan dir, red git branch
 # Plus: command duration, error status, language versions in project dirs
