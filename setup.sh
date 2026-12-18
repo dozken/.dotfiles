@@ -49,6 +49,20 @@ mkdir -p "$HOME/.config/tmux" "$HOME/.config/wezterm" "$HOME/.config/rex" \
 # 3b. Enable repo git hooks (secret / work-name leak guard) -------------
 git config core.hooksPath scripts/git-hooks
 
+# 3c. Stow refuses to replace real files and then links nothing at all. Move
+#     them aside first (apps like Karabiner swap symlinks for real files).
+stamp="$(date +%Y%m%d%H%M%S)"
+while IFS= read -r file; do
+  target="$HOME/${file#*/}"
+  [[ -e "$target" && ! -L "$target" && ! "$target" -ef "$file" ]] || continue
+  if cmp -s "$target" "$file"; then
+    rm -f "$target"
+  else
+    mv "$target" "$target.pre-stow.$stamp"
+    info "Differs from repo, moved aside: $target.pre-stow.$stamp"
+  fi
+done < <(git ls-files -- "${PACKAGES[@]}")
+
 # 4. Stow everything (--restow re-links cleanly on every run) ------------
 info "Stowing: ${PACKAGES[*]}"
 stow --restow "${PACKAGES[@]}"
@@ -61,12 +75,17 @@ stow --restow "${PACKAGES[@]}"
 # interactive login zsh to get Homebrew and mise (node) on PATH, as in a
 # normal terminal. A running Rex app keeps its loaded value: set it in
 # Settings → Shell, or relaunch Rex.
-info "Setting Rex startup command..."
-defaults write com.superlogical.rex Workspace.terminalStartupCommand \
-  "/bin/zsh -lic 'exec claude --permission-mode auto --allow-dangerously-skip-permissions'"
+if [[ -d /Applications/Rex.app ]]; then
+  info "Setting Rex startup command..."
+  defaults write com.superlogical.rex Workspace.terminalStartupCommand \
+    "/bin/zsh -lic 'exec claude --permission-mode auto --allow-dangerously-skip-permissions'"
+fi
 
 # 5. macOS defaults (opt-in) --------------------------------------------
-read -rp "Apply macOS system defaults? (y/N) " reply
+reply=""
+if [[ -t 0 ]]; then
+  read -rp "Apply macOS system defaults? (y/N) " reply || reply=""
+fi
 if [[ ${reply:-} =~ ^[Yy]$ ]]; then
   ./scripts/.macos
 fi

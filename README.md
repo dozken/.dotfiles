@@ -16,11 +16,14 @@ Each top-level directory is a **stow package** whose contents mirror `$HOME`.
 | `rex`        | `~/.config/rex/`                        |
 | `karabiner`  | `~/.config/karabiner/`                  |
 | `ideavimrc`  | `~/.ideavimrc`                          |
-| `claude`     | `~/.claude/` (settings, keybindings)    |
-| `agents`     | `~/.agents/skills/` (Claude skills)     |
+| `claude`     | `~/.claude/` (settings, `CLAUDE.md`, hooks, scripts) |
+
+Rex is the main terminal and multiplexer; `wezterm` + `tmux` stay as a fallback.
 
 Not stowed: `homebrew/` (Brewfile), `scripts/` (added to `PATH` from the repo),
-`vial/` (keyboard layouts, imported manually).
+`vial/` (keyboard layouts, imported manually), `karabiner-ts/` (generates rules
+into the live `karabiner.json`), `agents/` (Claude skills; link by hand with
+`stow agents`).
 
 ## Bootstrap a new Mac
 
@@ -36,6 +39,8 @@ cd ~/.dotfiles && ./setup.sh
 ```
 
 `setup.sh` is idempotent — re-run it any time to re-sync packages and symlinks.
+A real file sitting where a symlink should go is moved to `<file>.pre-stow.<date>`
+if it differs from the repo; merge anything you want to keep back into the repo.
 
 ## Homebrew profiles
 

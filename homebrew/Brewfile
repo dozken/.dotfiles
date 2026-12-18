@@ -1,6 +1,7 @@
 # BASE — installed on every machine. Profile extras live in:
 #   homebrew/Brewfile.work   homebrew/Brewfile.home
-# setup.sh installs base + the active profile (DOTFILES_PROFILE, else hostname).
+# setup.sh installs base + the active profile (DOTFILES_PROFILE, else
+# ~/.config/dotfiles/profile, else home).
 # Resync a profile:  brew bundle dump --file=homebrew/Brewfile.<profile> --force
 
 # ── Shell & prompt ───────────────────────────────────────────────────
@@ -16,6 +17,7 @@ brew "zsh-fast-syntax-highlighting"
 
 # ── CLI utilities ────────────────────────────────────────────────────
 brew "bat"
+brew "coreutils"                   # gtimeout, used by .zshrc
 brew "fd"
 brew "glow"
 brew "jq"
@@ -41,4 +43,5 @@ cask "google-chrome"
 cask "karabiner-elements"
 cask "obsidian"
 cask "orbstack"                    # provides docker — no Docker Desktop needed
-cask "wezterm"
+cask "rex-app"                     # main terminal + multiplexer
+cask "wezterm"                     # fallback terminal (with tmux)

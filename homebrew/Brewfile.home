@@ -13,13 +13,12 @@ brew "aria2"                       # CLI torrent/http downloader (replaced qbitt
 brew "dust"
 brew "hyperfine"
 brew "pandoc"
-brew "tailscale", restart_service: :changed
 
 # ── AI / media ───────────────────────────────────────────────────────
 brew "ollama"
-brew "gemini-cli"
 
 # ── Casks ────────────────────────────────────────────────────────────
 cask "antigravity"
 cask "steam"
+cask "tailscale-app"
 cask "vlc"
