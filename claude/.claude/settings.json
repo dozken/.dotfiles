@@ -8,6 +8,16 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "skillOverrides": {
+    "finance:audit-support": "off",
+    "finance:close-management": "off",
+    "finance:financial-statements": "off",
+    "finance:journal-entry": "off",
+    "finance:journal-entry-prep": "off",
+    "finance:reconciliation": "off",
+    "finance:sox-testing": "off",
+    "finance:variance-analysis": "off"
+  },
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -24,7 +34,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash /Users/dozken/.claude/hooks/auto-continue.sh"
+            "command": "bash $HOME/.claude/hooks/auto-continue.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
@@ -42,7 +63,8 @@
     "typescript-lsp@claude-plugins-official": false,
     "playwright@claude-plugins-official": true,
     "typesafe@typesafe-ai": true,
-    "mattpocock-skills@mattpocock": true
+    "mattpocock-skills@mattpocock": true,
+    "diagram-design@diagram-design": true
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -62,24 +84,50 @@
         "source": "github",
         "repo": "mattpocock/skills"
       }
+    },
+    "diagram-design": {
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
+      }
     }
   },
   "effortLevel": "high",
   "modelSettings": {
     "claude-fable-5-1": {
-      "effortLevel": "low"
+      "effortLevel": "low",
+      "autoCompactWindow": 1000000
     },
     "claude-opus-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
     },
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
     },
     "claude-sonnet-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
     },
     "claude-sonnet-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
     }
   },
   "askUserQuestionTimeout": "never",
@@ -90,18 +138,9 @@
   "theme": "auto",
   "editorMode": "normal",
   "autoCompactEnabled": true,
+  "switchModelsOnFlag": false,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
-  "skillOverrides": {
-    "finance:audit-support": "off",
-    "finance:close-management": "off",
-    "finance:financial-statements": "off",
-    "finance:journal-entry": "off",
-    "finance:journal-entry-prep": "off",
-    "finance:reconciliation": "off",
-    "finance:sox-testing": "off",
-    "finance:variance-analysis": "off"
-  },
   "autoMode": {
     "environment": [
       "### Org-wide",
