@@ -41,3 +41,13 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
     vim.o.shadafile = "NONE" -- for the rest of this session
   end,
 })
+
+-- Prose: no spell squiggles (<leader>us turns them on), plain line numbers.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("markdown_look", { clear = true }),
+  pattern = { "markdown", "markdown.mdx" },
+  callback = function()
+    vim.opt_local.spell = false
+    vim.opt_local.relativenumber = false
+  end,
+})
