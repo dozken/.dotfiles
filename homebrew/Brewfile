@@ -30,6 +30,11 @@ brew "poppler"                     # pdftotext etc.
 brew "ripgrep"
 brew "tmux"                        # fallback multiplexer (with WezTerm)
 
+# ── Neovim ───────────────────────────────────────────────────────────
+# Mason installs the language servers and formatters; it needs npm.
+brew "node"
+brew "tree-sitter-cli"             # builds nvim-treesitter parsers
+
 # ── Git / forges ─────────────────────────────────────────────────────
 brew "git"
 brew "git-lfs"

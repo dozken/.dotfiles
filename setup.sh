@@ -7,7 +7,7 @@ DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
 cd "$DOTFILES"
 
 # Stow packages. Each is a dir whose contents mirror $HOME.
-PACKAGES=(zsh tmux wezterm rex karabiner ideavimrc claude)
+PACKAGES=(zsh nvim tmux wezterm rex karabiner claude)
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$1"; }
 
@@ -32,6 +32,11 @@ brew bundle --file=homebrew/Brewfile
 
 command -v stow >/dev/null 2>&1 || brew install stow
 
+# 1b. rust-analyzer must match the toolchain; Mason installs Neovim's other tools.
+if command -v rustup >/dev/null 2>&1; then
+  rustup component add rust-analyzer || info "Skipped rust-analyzer (no default toolchain?)"
+fi
+
 # 2. Remove stale symlinks from the old `stow .` layout -----------------
 # Those linked whole package dirs (and junk like setup.sh) into ~/.config.
 info "Cleaning legacy ~/.config symlinks..."
@@ -43,7 +48,7 @@ done
 
 # 3. Pre-create real target dirs so stow links files, never folds a whole
 #    dir into the repo (keeps room for machine-local data like TPM plugins).
-mkdir -p "$HOME/.config/tmux" "$HOME/.config/wezterm" "$HOME/.config/rex" \
+mkdir -p "$HOME/.config/nvim" "$HOME/.config/tmux" "$HOME/.config/wezterm" "$HOME/.config/rex" \
          "$HOME/.config/karabiner" "$HOME/.claude"
 
 # 3b. Enable repo git hooks (secret / work-name leak guard) -------------

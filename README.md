@@ -11,11 +11,11 @@ Each top-level directory is a **stow package** whose contents mirror `$HOME`.
 | Package      | Links into                              |
 | ------------ | --------------------------------------- |
 | `zsh`        | `~/.zshrc`, `~/.config/starship.toml`   |
+| `nvim`       | `~/.config/nvim/` (LazyVim) |
 | `tmux`       | `~/.config/tmux/`                       |
 | `wezterm`    | `~/.config/wezterm/`                    |
 | `rex`        | `~/.config/rex/`                        |
 | `karabiner`  | `~/.config/karabiner/`                  |
-| `ideavimrc`  | `~/.ideavimrc`                          |
 | `claude`     | `~/.claude/` (settings, `CLAUDE.md`, hooks, scripts) |
 
 Rex is the main terminal and multiplexer; `wezterm` + `tmux` stay as a fallback.
