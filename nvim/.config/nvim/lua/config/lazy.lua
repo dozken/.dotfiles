@@ -18,8 +18,6 @@ require("lazy").setup({
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", import = "lazyvim.plugins", opts = { colorscheme = "catppuccin" } },
-    -- Go tools build from source, so only load this where Go is installed.
-    { import = "lazyvim.plugins.extras.lang.go", enabled = vim.fn.executable("go") == 1 },
     -- import/override with your plugins
     { import = "plugins" },
   },
@@ -34,9 +32,8 @@ require("lazy").setup({
   },
   install = { colorscheme = { "catppuccin", "tokyonight", "habamax" } },
   checker = {
-    enabled = true, -- check for plugin updates periodically
-    notify = false, -- notify on update
-  }, -- automatically check for plugin updates
+    enabled = false, -- no background checks; run :Lazy update by hand
+  },
   performance = {
     rtp = {
       disabled_plugins = {

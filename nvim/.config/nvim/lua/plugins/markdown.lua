@@ -1,15 +1,19 @@
 return {
   {
     "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown", "markdown.mdx" },
     opts = {
       heading = {
+        sign = false,
         icons = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " },
       },
       code = {
+        sign = false,
         width = "full",
         left_pad = 2,
         border = "thin",
       },
+      checkbox = { enabled = false },
       bullet = { icons = { "•", "◦", "▪", "▫" } },
       -- keep wrapped list items and quotes aligned with their text
       win_options = {
@@ -18,25 +22,13 @@ return {
         linebreak = { default = false, rendered = true },
       },
     },
-  },
-  {
-    "mfussenegger/nvim-lint",
-    opts = {
-      linters = {
-        -- fallback rules (no line-length limit); a project's own config still wins
-        ["markdownlint-cli2"] = {
-          args = { "--config", vim.fn.stdpath("config") .. "/.markdownlint.json", "-" },
-        },
-      },
-    },
-  },
-  {
-    "nvim-treesitter/nvim-treesitter-context",
-    opts = {
-      -- the pinned heading covers text in prose files
-      on_attach = function(buf)
-        return vim.bo[buf].filetype ~= "markdown"
-      end,
-    },
+    config = function(_, opts)
+      require("render-markdown").setup(opts)
+      Snacks.toggle({
+        name = "Render Markdown",
+        get = require("render-markdown").get,
+        set = require("render-markdown").set,
+      }):map("<leader>um")
+    end,
   },
 }

@@ -32,11 +32,6 @@ brew bundle --file=homebrew/Brewfile
 
 command -v stow >/dev/null 2>&1 || brew install stow
 
-# 1b. rust-analyzer must match the toolchain; Mason installs Neovim's other tools.
-if command -v rustup >/dev/null 2>&1; then
-  rustup component add rust-analyzer || info "Skipped rust-analyzer (no default toolchain?)"
-fi
-
 # 2. Remove stale symlinks from the old `stow .` layout -----------------
 # Those linked whole package dirs (and junk like setup.sh) into ~/.config.
 info "Cleaning legacy ~/.config symlinks..."
