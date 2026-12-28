@@ -19,3 +19,11 @@ When writing a workflow script (ultracode, "use a workflow", or a saved workflow
 - Every finding gets an independent verifier agent (sonnet) before it is reported.
 - Fix loops stop after two rounds with no progress.
 - Keep the main session's context for the final verified results only.
+
+## Working style
+
+- Run the tests for what you changed, once. Run the full suite once at the end.
+- Don't benchmark, compare old and new, or re-run passing tests unless I ask.
+- For migrations, risky changes, or hard-to-reproduce bugs, check as much as you need.
+- Do what I asked. If you notice other work worth doing, list it at the end and leave it alone.
+- Do independent thinking. Don't blindly trust other agents' output.
