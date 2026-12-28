@@ -71,8 +71,8 @@ if [ -n "$REX_BLOCK" ] && [ -n "$h5$d7" ]; then
   [ -n "$h5r" ] && rm="5h resets $(date -r "$h5r" +%H:%M)"
   [ -n "$d7r" ] && rm="${rm:+$rm · }wk resets $(date -r "$d7r" '+%a %H:%M')"
   rstate=idle
-  { [ -n "$h5" ] && [ "$(pct "$h5")" -ge 90 ]; } && rstate=blocked
-  { [ -n "$d7" ] && [ "$(pct "$d7")" -ge 95 ]; } && rstate=blocked
+  { [ -n "$h5" ] && [ "$(pct "$h5")" -ge 100 ]; } && rstate=blocked
+  { [ -n "$d7" ] && [ "$(pct "$d7")" -ge 100 ]; } && rstate=blocked
   b64() { printf '%s' "$1" | base64 | tr -d '\n'; }
   ptty=$(ps -o tty= -p "$PPID" 2>/dev/null | tr -d ' ')
   case "$ptty" in ttys*) printf '\e]7501;id=usage:state=%s:app=cswap:title=%s:msg=%s\e\\' "$rstate" "$(b64 "$rt")" "$(b64 "$rm")" > "/dev/$ptty" 2>/dev/null ;; esac
