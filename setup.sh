@@ -41,6 +41,14 @@ for link in "$HOME"/.config/*; do
   fi
 done
 
+# 2b. A ~/.config/nvim link to another config would send steps 3-4 into that
+#     directory. Move the link aside; its target is left alone.
+stamp="$(date +%Y%m%d%H%M%S)"
+if [[ -L "$HOME/.config/nvim" ]]; then
+  mv "$HOME/.config/nvim" "$HOME/.config/nvim.pre-stow.$stamp"
+  info "Moved nvim link aside: ~/.config/nvim.pre-stow.$stamp"
+fi
+
 # 3. Pre-create real target dirs so stow links files, never folds a whole
 #    dir into the repo (keeps room for machine-local data like TPM plugins).
 mkdir -p "$HOME/.config/nvim" "$HOME/.config/tmux" "$HOME/.config/wezterm" "$HOME/.config/rex" \
@@ -63,7 +71,6 @@ fi
 
 # 3c. Stow refuses to replace real files and then links nothing at all. Move
 #     them aside first (apps like Karabiner swap symlinks for real files).
-stamp="$(date +%Y%m%d%H%M%S)"
 while IFS= read -r file; do
   target="$HOME/${file#*/}"
   [[ -e "$target" && ! -L "$target" && ! "$target" -ef "$file" ]] || continue
@@ -78,6 +85,22 @@ done < <(git ls-files -- "${PACKAGES[@]}" | grep -vE "$IGNORE_RE")
 # 4. Stow everything (--restow re-links cleanly on every run) ------------
 info "Stowing: ${PACKAGES[*]}"
 stow --restow ${STOW_IGNORE[@]+"${STOW_IGNORE[@]}"} "${PACKAGES[@]}"
+
+# 4a. Neovim plugins at the locked versions ------------------------------
+# The first start installs missing plugins, then rewrites lazy-lock.json with
+# whatever old checkouts are on disk. Put the lockfile back before restoring.
+if command -v nvim >/dev/null 2>&1; then
+  info "Restoring Neovim plugins from lazy-lock.json..."
+  lock="nvim/.config/nvim/lazy-lock.json"
+  saved="$(mktemp)"
+  cp "$lock" "$saved"
+  nvim --headless +qa </dev/null >/dev/null 2>&1 || true
+  cat "$saved" > "$lock"
+  nvim --headless "+Lazy! restore" +qa </dev/null >/dev/null 2>&1 \
+    || info "Neovim plugin restore failed; open nvim and run :Lazy restore"
+  cat "$saved" > "$lock"
+  rm -f "$saved"
+fi
 
 # 4b. Rex app settings ---------------------------------------------------
 # Keybindings live in rex/.config/rex/init.lua; the startup command is an
