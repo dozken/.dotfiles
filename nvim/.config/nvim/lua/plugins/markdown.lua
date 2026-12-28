@@ -3,6 +3,8 @@ return {
     "MeanderingProgrammer/render-markdown.nvim",
     ft = { "markdown", "markdown.mdx" },
     opts = {
+      -- keep the cursor line formatted too; insert mode shows the raw text
+      anti_conceal = { enabled = false },
       heading = {
         sign = false,
         icons = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " },
@@ -17,6 +19,7 @@ return {
       bullet = { icons = { "•", "◦", "▪", "▫" } },
       -- keep wrapped list items and quotes aligned with their text
       win_options = {
+        concealcursor = { rendered = "nvc" },
         breakindent = { default = false, rendered = true },
         breakindentopt = { default = "", rendered = "list:-1" },
         linebreak = { default = false, rendered = true },

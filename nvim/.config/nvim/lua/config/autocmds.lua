@@ -46,8 +46,12 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("markdown_look", { clear = true }),
   pattern = { "markdown", "markdown.mdx" },
-  callback = function()
+  callback = function(ev)
     vim.opt_local.spell = false
     vim.opt_local.relativenumber = false
+    vim.b[ev.buf].snacks_indent = false -- no indent guides in prose
+    vim.keymap.set("n", "gd", function()
+      require("config.mdlink").follow()
+    end, { buffer = ev.buf, desc = "Follow Link" })
   end,
 })
